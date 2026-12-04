@@ -1,0 +1,76 @@
+name: Android release check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+      - name: Install Android tools
+        run: >-
+          sdkmanager 'platforms;android-37.0' 'build-tools;36.0.0' 'build-tools;37.0.0'
+          'ndk;27.1.12297006' 'cmake;3.22.1'
+      - name: Generate Android from production dependencies
+        run: |
+          npm ci --omit=dev --no-audit --no-fund
+          test ! -d node_modules/expo-dev-client
+          npm run android:prebuild:release
+      - name: Scan source with the F-Droid recipe
+        run: |
+          python3 -m venv "$RUNNER_TEMP/fdroid"
+          "$RUNNER_TEMP/fdroid/bin/pip" install fdroidserver==2.4.6
+          "$RUNNER_TEMP/fdroid/bin/python" - <<'PY'
+          import logging
+          from pathlib import Path
+          from types import SimpleNamespace
+          from fdroidserver import common, metadata, scanner
+          from yaml import safe_load
+
+          logging.basicConfig(level=logging.INFO)
+          common.options = SimpleNamespace(verbose=True, json=False, refresh_scanner=False)
+          common.get_config()
+          recipe = safe_load(Path('fdroid/com.braingain.focus.yml').read_text())
+          raise SystemExit(bool(scanner.scan_source(Path.cwd(), metadata.Build(recipe['Builds'][0]))))
+          PY
+      - name: Build unsigned APK
+        run: |
+          gradle_zip="$RUNNER_TEMP/gradle-9.4.1-bin.zip"
+          gradle_url=https://downloads.gradle.org/distributions/gradle-9.4.1-bin.zip
+          curl --fail --silent --show-error --location "$gradle_url" --output "$gradle_zip"
+          checksum=$(curl --fail --silent --show-error --location "$gradle_url.sha256")
+          printf '%s  %s\n' "$checksum" "$gradle_zip" | sha256sum --check -
+          unzip -q "$gradle_zip" -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/gradle-9.4.1/bin/gradle" -p android :app:assembleRelease \
+            -Pexpo.core.buildFromSource=true -PreactNativeArchitectures=arm64-v8a,x86_64 --no-daemon
+      - name: Verify APK identity and packaging
+        run: |
+          apk=android/app/build/outputs/apk/release/app-release-unsigned.apk
+          build_tools="$ANDROID_HOME/build-tools/37.0.0"
+          info=$("$build_tools/aapt" dump badging "$apk")
+          printf '%s\n' "$info" | grep -F "package: name='com.braingain.focus' versionCode='1' versionName='0.1.0'"
+          printf '%s\n' "$info" | grep -F "native-code: 'arm64-v8a' 'x86_64'"
+          unzip -Z1 "$apk" | grep -Fx 'assets/index.android.bundle'
+          unzip -Z1 "$apk" | grep -Fx 'assets/licenses/braingain.txt'
+          if "$build_tools/apksigner" verify "$apk"; then
+            echo 'The F-Droid build must produce an unsigned APK.' >&2
+            exit 1
+          fi
+          "$RUNNER_TEMP/fdroid/bin/python" -m fdroidserver scanner --exit-code "$apk"

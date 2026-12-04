@@ -4,7 +4,7 @@ The Android package is `com.braingain.focus`. Release `0.1.0` uses version code 
 
 ## Linux build
 
-Use Node.js 22.23.5, OpenJDK 21, and an Android SDK with platform `android-37.0`, Build Tools `37.0.0`, NDK `27.1.12297006`, and CMake `3.22.1`. Point `JAVA_HOME` and `ANDROID_HOME` at the installed tools. Run these commands at the root of a fresh checkout.
+Use Node.js 22.23.5, OpenJDK 21, and an Android SDK with platform `android-37.0`, Build Tools `36.0.0` and `37.0.0`, NDK `27.1.12297006`, and CMake `3.22.1`. Point `JAVA_HOME` and `ANDROID_HOME` at the installed tools. Run these commands at the root of a fresh checkout.
 
 ```sh
 npm ci --omit=dev --no-audit --no-fund

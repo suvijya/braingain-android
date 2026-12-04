@@ -11,6 +11,7 @@ This log records completed work, verification results, and open release gates. U
 - Passed TypeScript and all six model tests. Verified that Expo can generate Android from a clean Ubuntu source copy with a pinned template and production dependencies. Release signing is opt-in for device previews.
 - Configured the Android release to build Expo modules from source. F-Droid’s source scanner reported zero errors with the recipe. It discarded unused npm binaries and recorded the official Linux Hermes compiler and local Gradle references as exceptions.
 - Published the source snapshot to [the public Android repository](https://github.com/suvijya/braingain-android) and verified that the original repository remains private.
+- Passed F-Droid metadata lint with the current catalog categories. Stopped local APK compilation and the Android emulator to free workstation memory. The remaining Android build and APK checks moved to a hosted Linux runner.
 
 ## Streamlined everyday screens
 
