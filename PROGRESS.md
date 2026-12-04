@@ -7,9 +7,10 @@ This log records completed work, verification results, and open release gates. U
 ## F-Droid release preparation
 
 - Selected Apache 2.0 for the separate public source release. Added the license and included the bundled font notices in Android assets.
-- Prepared Fastlane listing copy, the Pip icon, four screen previews, and a candidate F-Droid recipe for `com.braingain.focus` version `0.1.0`.
+- Prepared Fastlane listing copy, the Pip icon, screenshots of all four tabs on an Android 15 emulator, and a candidate F-Droid recipe for `com.braingain.focus` version `0.1.0`.
 - Passed TypeScript and all six model tests. Verified that Expo can generate Android from a clean Ubuntu source copy with a pinned template and production dependencies. Release signing is opt-in for device previews.
-- Configured the Android release to build Expo modules from source. The scanner recipe discards unused npm binaries and names the official Linux Hermes compiler and local Gradle references explicitly.
+- Configured the Android release to build Expo modules from source. F-Droid’s source scanner reported zero errors with the recipe. It discarded unused npm binaries and recorded the official Linux Hermes compiler and local Gradle references as exceptions.
+- Published the source snapshot to [the public Android repository](https://github.com/suvijya/braingain-android) and verified that the original repository remains private.
 
 ## Streamlined everyday screens
 
