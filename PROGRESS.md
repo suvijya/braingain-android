@@ -13,6 +13,7 @@ This log records completed work, verification results, and open release gates. U
 - Published the source snapshot to [the public Android repository](https://github.com/suvijya/braingain-android) and verified that the original repository remains private.
 - Passed F-Droid metadata lint with the current catalog categories. Stopped local APK compilation and the Android emulator to free workstation memory. The remaining Android build and APK checks moved to a hosted Linux runner.
 - The hosted build passed the F-Droid source and APK scans, produced the unsigned ARM64 and x86-64 APK, and verified `com.braingain.focus` version `0.1.0`, version code `1`. Published [v0.1.0](https://github.com/suvijya/braingain-android/releases/tag/v0.1.0) at the verified commit and pinned the packaging recipe to that commit. [Hosted build](https://github.com/suvijya/braingain-android/actions/runs/47263606270)
+- Filed [F-Droid Request for Packaging #4937](https://gitlab.com/fdroid/rfp/-/work_items/4937) with the release, build recipe, scanner results, and store listing. The request is open for F-Droid review.
 
 ## Streamlined everyday screens
 
