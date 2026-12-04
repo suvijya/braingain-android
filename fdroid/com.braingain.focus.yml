@@ -12,8 +12,7 @@ Repo: https://github.com/suvijya/braingain-android.git
 Builds:
   - versionName: 0.1.0
     versionCode: 1
-    # In fdroiddata, replace the tag with the full release commit hash.
-    commit: v0.1.0
+    commit: 7a7875ac21c93e9f279f91c86d198396864a5ad3
     sudo:
       - apt-get update
       - apt-get install -y curl xz-utils

@@ -1,6 +1,6 @@
 # Building BrainGain for F-Droid
 
-The Android package is `com.braingain.focus`. Release `0.1.0` uses version code `1` and targets Android API 36. The release APK includes `arm64-v8a` and `x86_64`. The [recipe](com.braingain.focus.yml) is the upstream draft for F-Droid’s packaging review.
+The Android package is `com.braingain.focus`. Release `0.1.0` uses version code `1` and targets Android API 36. The release APK includes `arm64-v8a` and `x86_64`. The recipe points to the tagged source commit that passed the hosted Linux build and both F-Droid scanner checks. [Build recipe](com.braingain.focus.yml) · [Source release](https://github.com/suvijya/braingain-android/releases/tag/v0.1.0) · [Build results](https://github.com/suvijya/braingain-android/actions/runs/47263606270)
 
 ## Linux build
 
@@ -33,8 +33,8 @@ BrainGain is an offline Android focus timer with app blocking, app-usage insight
 
 - Package ID `com.braingain.focus`
 - License `Apache-2.0`
-- Public source and issue tracker https://github.com/suvijya/braingain-android
-- Release tag `v0.1.0`
-- Build instructions `fdroid/README.md`
-- Draft build recipe `fdroid/com.braingain.focus.yml`
-- Listing descriptions, screenshots, and icon in `fastlane/metadata/android/en-US/`
+- Public source and issue tracker. [GitHub repository](https://github.com/suvijya/braingain-android)
+- Release tag `v0.1.0`, commit `7a7875ac21c93e9f279f91c86d198396864a5ad3`. [Tagged release](https://github.com/suvijya/braingain-android/releases/tag/v0.1.0)
+- Linux produced the expected unsigned APK for `arm64-v8a` and `x86_64`. The F-Droid source and APK scans passed. [Build results](https://github.com/suvijya/braingain-android/actions/runs/47263606270)
+- Build instructions and package recipe. [Build instructions](https://github.com/suvijya/braingain-android/blob/v0.1.0/fdroid/README.md) · [Package recipe](https://github.com/suvijya/braingain-android/blob/main/fdroid/com.braingain.focus.yml)
+- Store copy, Android screenshots, app icon, and changelog. [Listing metadata](https://github.com/suvijya/braingain-android/tree/v0.1.0/fastlane/metadata/android/en-US)
