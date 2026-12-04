@@ -1,0 +1,61 @@
+Categories:
+  - Time
+License: Apache-2.0
+SourceCode: https://github.com/suvijya/braingain-android
+IssueTracker: https://github.com/suvijya/braingain-android/issues
+
+AutoName: BrainGain
+RepoType: git
+Repo: https://github.com/suvijya/braingain-android.git
+
+Builds:
+  - versionName: 0.1.0
+    versionCode: 1
+    # In fdroiddata, replace the tag with the full release commit hash.
+    commit: v0.1.0
+    sudo:
+      - apt-get update
+      - apt-get install -y curl xz-utils
+      - curl --fail --location --output /tmp/node-v22.23.5-linux-x64.tar.xz https://nodejs.org/dist/v22.23.5/node-v22.23.5-linux-x64.tar.xz
+      - echo 'cdeb8670a0c81f51b4dc4ac61919f9b1ad917b304bf8221eb939570663d240f8  /tmp/node-v22.23.5-linux-x64.tar.xz' | sha256sum --check -
+      - tar -xJf /tmp/node-v22.23.5-linux-x64.tar.xz --strip-components=1 -C /usr/local
+      - rm /tmp/node-v22.23.5-linux-x64.tar.xz
+    prebuild:
+      - npm ci --omit=dev --no-audit --no-fund
+      - CI=1 EXPO_NO_TELEMETRY=1 npm run android:prebuild:release
+    scanignore:
+      # Official Hermes compiler and Gradle declarations of local paths.
+      - node_modules/hermes-compiler/hermesc/linux64-bin/hermesc
+      - node_modules/@react-native-async-storage/async-storage/android/build.gradle
+      - node_modules/react-native-svg/android/build.gradle
+      - node_modules/react-native-safe-area-context/android/build.gradle
+      - node_modules/expo-modules-core/android/ExpoModulesCorePlugin.gradle
+      - node_modules/react-native/ReactAndroid/publish.gradle
+    scandelete:
+      - node_modules/expo/template.tgz
+      - node_modules/expo-asset/local-maven-repo
+      - node_modules/expo-file-system/local-maven-repo
+      - node_modules/expo-font/local-maven-repo
+      - node_modules/expo-keep-awake/local-maven-repo
+      - node_modules/expo-status-bar/local-maven-repo
+      - node_modules/expo-modules-jsi/prebuilds
+      - node_modules/expo-font/prebuilds
+      - node_modules/expo-file-system/prebuilds
+      - node_modules/expo-modules-core/prebuilds
+      - node_modules/expo-modules-macros/apple
+      - node_modules/@expo/modules-macros-linux-x64
+      - node_modules/fb-dotslash/bin
+      - node_modules/hermes-compiler/hermesc/osx-bin
+      - node_modules/hermes-compiler/hermesc/win64-bin
+      - node_modules/react-native/React/I18n/strings
+    ndk: 27.1.12297006
+    build:
+      - cd android
+      - gradle :app:assembleRelease -Pexpo.core.buildFromSource=true -PreactNativeArchitectures=arm64-v8a,x86_64
+    output: android/app/build/outputs/apk/release/app-release-unsigned.apk
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v
+UpdateCheckData: app.json|"versionCode":\s*(\d+)|.|"version":\s*"([^"]+)"
+CurrentVersion: 0.1.0
+CurrentVersionCode: 1

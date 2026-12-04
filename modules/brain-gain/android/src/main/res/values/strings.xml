@@ -1,0 +1,9 @@
+<resources>
+    <string name="braingain_service_name">BrainGain Focus</string>
+    <string name="braingain_service_description">Returns you to Home when you open a selected app during a focus session. Optional Shorts and Reels estimates use feed structure and scroll signals. BrainGain keeps these estimates on this device.</string>
+    <string name="braingain_guard_less_than_minute">BrainGain focus is on. Less than a minute left.</string>
+    <plurals name="braingain_guard_minutes">
+        <item quantity="one">BrainGain focus is on. About %d minute left.</item>
+        <item quantity="other">BrainGain focus is on. About %d minutes left.</item>
+    </plurals>
+</resources>

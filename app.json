@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "BrainGain",
+    "slug": "braingain",
+    "version": "0.1.0",
+    "scheme": "braingain",
+    "icon": "./assets/icon.png",
+    "orientation": "portrait",
+    "backgroundColor": "#201913",
+    "userInterfaceStyle": "dark",
+    "plugins": [
+      "./plugins/with-windows-cmake-paths.cjs",
+      "./plugins/with-android-release-signing.cjs"
+    ],
+    "android": {
+      "package": "com.braingain.focus",
+      "versionCode": 1,
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#3A2416"
+      },
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.braingain.focus",
+      "supportsTablet": true
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

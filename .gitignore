@@ -1,0 +1,10 @@
+node_modules/
+.expo/
+dist/
+/android/
+/ios/
+/modules/*/android/build/
+/modules/*/android/.cxx/
+.DS_Store
+*.log
+.env*.local

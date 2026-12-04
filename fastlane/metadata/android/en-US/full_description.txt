@@ -1,0 +1,10 @@
+BrainGain helps you put your phone aside when it’s time to focus. Pick the apps you want to avoid, set a timer, and start a session.
+
+• Focus. Choose apps installed on your device and block them for the duration of a session.
+• Insights. See time spent in apps, log Instagram Reels and YouTube Shorts manually, or turn on experimental automatic estimates for supported feeds.
+• Progress. Work toward a daily focus goal and build streaks, earn XP, and unlock badges by completing sessions.
+• Local backups. Save progress and settings to a folder you choose, then restore from that folder after reinstalling.
+
+BrainGain uses optional Android Usage Access to report app time. The optional Accessibility service enables app blocking. When you separately opt in to automatic estimates, the service also recognizes supported feed transitions on your device. Counts are approximate and depend on the app version and feed layout. You can pause automatic estimates in Insights.
+
+The focus timer, manual logs, and progress work offline without an account. BrainGain stores your activity and settings on your device.

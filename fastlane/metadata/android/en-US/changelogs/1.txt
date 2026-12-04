@@ -1,0 +1,1 @@
+First F-Droid release. Set a focus timer, block selected apps, see app time, and log Reels and Shorts. Earn XP and badges as you build a focus streak. Save a local backup and restore it after reinstalling.
